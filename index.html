@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Season Card</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Correct Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <!-- Optional external CSS -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="d-flex flex-column align-items-center justify-content-center min-vh-100 p-4">
+
+  <h2 class="mb-4 text-center">Type a season (winter, summer, spring, autumn)</h2>  
+  <button class="btn btn-primary mb-5" onclick="showSeason()">Show Season</button>
+
+  <div class="d-flex gap-3 flex-wrap justify-content-center">
+    
+    <!-- Winter Card -->
+    <div id="winter-card" class="card season-card" style="width: 18rem; display: none;">
+      <img src="./coffee.gif" class="card-img-top" alt="winter">
+      <div class="card-body">
+        <h5 class="card-title">Winter</h5>
+        <p class="card-text">Snow and cold</p>
+      </div>
+    </div>
+
+    <!-- Summer Card -->
+    <div id="summer-card" class="card season-card" style="width: 18rem; display: none;">
+      <img src="./summer.gif" class="card-img-top" alt="summer">
+      <div class="card-body">
+        <h5 class="card-title">Summer</h5>
+        <p class="card-text">Sunshine and beaches</p>
+      </div>
+    </div>
+
+    <!-- Spring Card -->
+    <div id="spring-card" class="card season-card" style="width: 18rem; display: none;">
+      <img src="./spring.gif" class="card-img-top" alt="spring">
+      <div class="card-body">
+        <h5 class="card-title">Spring</h5>
+        <p class="card-text">Flowers bloom everywhere</p>
+      </div>
+    </div>
+
+    <!-- Autumn Card -->
+    <div id="autumn-card" class="card season-card" style="width: 18rem; display: none;">
+      <img src="./hellowen.webp" class="card-img-top" alt="autumn">
+      <div class="card-body">
+        <h5 class="card-title">Autumn</h5>
+        <p class="card-text">Falling leaves and cozy vibes</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const backgrounds = {
+      winter: "url('./slay!!.jfif')",
+      summer: "url('./summer2.webp')",
+      spring: "url('./spring2.webp')",
+      autumn: "url('./falling.gif')"
+    };
+
+    function showSeason() {
+      const season = prompt("Enter a season (winter, summer, spring, autumn):").toLowerCase();
+     alert(`You entered: ${season}`);
+
+      // Hide all cards
+      document.querySelectorAll('.season-card').forEach(card => card.style.display = 'none');
+
+      // Show the selected season card
+      const card = document.getElementById(`${season}-card`);
+      if (card) {
+        card.style.display = 'block';
+        document.body.style.backgroundImage = backgrounds[season];
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundRepeat = 'no-repeat';
+        document.body.style.backgroundPosition = 'center';
+      } else {
+        alert("Please enter a valid season name.");
+      }
+    }
+  </script>
+
+</body>
+</html>
